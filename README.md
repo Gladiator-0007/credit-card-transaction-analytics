@@ -109,6 +109,27 @@ SQL scripts are available in the `sql/` directory.
 
 ### 6. Power BI Dashboard
 
+
+The project includes an interactive Power BI dashboard consisting of three pages, providing insights into transaction patterns, fraudulent activities, customer demographics, and model performance.
+
+### 1. Fraud Overview
+
+Provides a high-level summary of transaction activity, including total transactions, fraudulent transactions, fraud rate, transaction categories, hourly patterns, weekday distribution, and geographical analysis.
+
+![Fraud Overview](docs/images/fraud_overview.png)
+
+### 2. Risk Analysis
+
+Focuses on fraud-related risk patterns and machine learning model performance. It includes model comparison, ROC-AUC, precision, recall, F1-score, fraud analysis by gender and age group, category-wise fraud rates, and transaction amount ranges.
+
+![Risk Analysis](docs/images/risk_analysis.png)
+
+### 3. Time Analysis
+
+Explores temporal patterns in fraudulent transactions through hourly and weekday fraud rates and transaction volumes. An interactive category slicer allows users to investigate different transaction categories.
+
+![Time Analysis](docs/images/time_analysis.png)
+
 Developed an interactive dashboard containing three analytical pages:
 
 **Fraud Overview**
