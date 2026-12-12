@@ -4,7 +4,7 @@ import pandas as pd
 df = pd.read_csv("data/credit_card_transactions.csv")
 
 # Remove unnecessary index column
-df.drop(columns=["Unnamed: 0"], inplace=True)
+df.drop(columns=["Unnamed: 0"], errors="ignore", inplace=True)
 
 # Convert date columns
 df["trans_date_trans_time"] = pd.to_datetime(df["trans_date_trans_time"])
@@ -22,8 +22,8 @@ df["weekday"] = df["trans_date_trans_time"].dt.day_name()
 fraud_counts = df["is_fraud"].value_counts()
 
 total_transactions = len(df)
-fraud_transactions = fraud_counts[1]
-genuine_transactions = fraud_counts[0]
+fraud_transactions = fraud_counts.get(1, 0)
+genuine_transactions = fraud_counts.get(0, 0)
 
 fraud_percentage = (fraud_transactions / total_transactions) * 100
 

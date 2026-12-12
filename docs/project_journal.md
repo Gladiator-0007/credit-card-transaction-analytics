@@ -1,71 +1,190 @@
 # Credit Card Fraud Detection and Transaction Analytics
+## Project Development Journal
 
 ## 1. Project Overview
 
-This project focuses on analyzing credit card transactions, identifying fraudulent activities using machine learning, performing SQL-based business analysis, and presenting insights through an interactive Power BI dashboard.
+This project focuses on analyzing credit card transactions, identifying fraudulent activities using machine learning, and presenting meaningful insights through SQL and an interactive Power BI dashboard.
 
-The project combines Python, Machine Learning, MySQL, and Power BI to develop an end-to-end transaction analytics workflow.
+The primary objective is to understand transaction patterns, investigate factors associated with fraudulent transactions, build machine learning models for fraud detection, and communicate the results through data visualization.
 
-## 2. Project Objectives
+### Objectives
 
-- Analyze transaction data and identify patterns associated with fraudulent activities.
-- Perform data cleaning, preprocessing, and exploratory data analysis.
+- Perform exploratory data analysis on credit card transaction data.
+- Identify patterns and characteristics associated with fraudulent transactions.
+- Analyze transaction behavior across time, categories, customer demographics, and geographical locations.
 - Build and evaluate machine learning models for fraud detection.
-- Compare Logistic Regression and Random Forest performance.
-- Perform SQL-based analysis using MySQL Workbench.
-- Develop an interactive Power BI dashboard for transaction monitoring and fraud analysis.
+- Perform SQL-based analysis to extract business insights.
+- Develop an interactive Power BI dashboard for monitoring transaction and fraud patterns.
 
-## 3. Technology Stack
+### Technology Stack
 
-| Area | Technologies |
-|---|---|
-| Programming | Python |
-| Data Analysis | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
-| Database | MySQL |
-| SQL Environment | MySQL Workbench |
-| Dashboard | Microsoft Power BI |
-| Development | VS Code, Jupyter Notebook |
-| Version Control | Git, GitHub |
+- **Programming Language:** Python
+- **Data Analysis:** Pandas, NumPy
+- **Visualization:** Matplotlib, Seaborn, Power BI
+- **Machine Learning:** Scikit-learn
+- **Database:** MySQL
+- **Development Environment:** Jupyter Notebook, VS Code, MySQL Workbench
+- **Version Control:** Git and GitHub
+- **Large File Management:** Git LFS
 
-## 4. Project Workflow
+---
 
-### Phase 1: Data Cleaning and Preprocessing
+## 2. Dataset Overview
 
-- Loaded the credit card transaction dataset using Pandas.
-- Removed unnecessary index columns.
-- Converted transaction date and date-of-birth columns into datetime format.
-- Extracted time-based features including year, month, day, and hour.
-- Prepared transaction data for exploratory analysis and model development.
+The project uses a credit card transaction dataset containing customer, merchant, transaction, geographical, and fraud-related information.
 
-### Phase 2: Exploratory Data Analysis
+### Dataset Statistics
 
-Performed exploratory analysis to understand:
+| Metric | Value |
+|---|---:|
+| Total Transactions | 1,296,675 |
+| Genuine Transactions | 1,289,169 |
+| Fraudulent Transactions | 7,506 |
+| Fraud Percentage | 0.579% |
 
-- Fraudulent versus legitimate transaction distribution.
-- Fraud patterns across transaction categories.
-- Fraud distribution by geographical location.
-- Transaction patterns across different hours and days.
-- Customer age and gender-based transaction patterns.
-- Transaction amount distributions.
+The dataset contains a highly imbalanced target variable because fraudulent transactions represent a very small proportion of all transactions.
 
-The analysis highlighted the highly imbalanced nature of the fraud detection problem.
+### Important Features
 
-### Phase 3: Machine Learning
+The dataset includes information such as:
 
-Two classification algorithms were evaluated:
+- Transaction date and time
+- Credit card number
+- Merchant name
+- Transaction category
+- Transaction amount
+- Customer name and demographic information
+- Customer geographical coordinates
+- Merchant geographical coordinates
+- Customer occupation
+- Date of birth
+- Transaction number
+- Fraud indicator
 
-1. Logistic Regression
-2. Random Forest Classifier
+The target variable is `is_fraud`, which indicates whether a transaction is fraudulent.
 
-The models were evaluated using ROC-AUC, precision, recall, and F1-score.
+---
 
-The final Random Forest classification threshold was selected as 0.71 using validation-based threshold selection.
+## 3. Project Development Workflow
+
+### Phase 1: Data Loading and Preprocessing
+
+The initial phase involved loading the transaction dataset into Python using Pandas and examining its structure.
+
+Activities performed:
+
+- Loaded the transaction dataset.
+- Inspected the number of rows, columns, and data types.
+- Removed the unnecessary index column.
+- Checked missing values and dataset consistency.
+- Converted transaction timestamps and date-of-birth columns into appropriate datetime formats.
+- Extracted additional time-based features from transaction timestamps.
+
+The following features were extracted:
+
+- Year
+- Month
+- Day
+- Hour
+- Weekday
+
+Geographical distance between customer and merchant locations was also calculated using the Haversine formula.
+
+These preprocessing steps helped prepare the data for exploratory analysis and machine learning.
+
+### Phase 2: Exploratory Data Analysis (EDA)
+
+Exploratory Data Analysis was performed to understand the distribution of transactions and identify patterns associated with fraudulent activities.
+
+The analysis covered the following areas:
+
+**1. Fraud Distribution**
+
+- Examined the number of genuine and fraudulent transactions.
+- Calculated the overall fraud percentage.
+- Identified the class imbalance in the dataset.
+
+**2. Transaction Category Analysis**
+
+- Examined transaction volumes across different merchant categories.
+- Compared fraudulent transaction patterns across categories.
+- Analyzed fraud rates for different transaction categories.
+
+**3. Time-Based Analysis**
+
+- Studied transaction patterns across different hours.
+- Analyzed fraudulent activities across weekdays.
+- Compared fraud rates and transaction volumes over time.
+
+**4. Geographical Analysis**
+
+- Examined customer and merchant geographical information.
+- Calculated customer-to-merchant distances.
+- Investigated the relationship between geographical distance and fraudulent transactions.
+
+**5. Customer Demographic Analysis**
+
+- Analyzed transaction patterns across gender and age groups.
+- Examined fraud distribution across customer demographics.
+
+**6. Transaction Amount Analysis**
+
+- Studied the distribution of transaction amounts.
+- Compared transaction amounts between genuine and fraudulent transactions.
+- Investigated the financial impact of fraudulent transactions.
+
+The EDA phase helped identify useful patterns and informed the subsequent modeling and dashboard development.
+
+### Phase 3: Machine Learning Model Development
+
+Two machine learning algorithms were implemented to classify transactions as genuine or fraudulent.
+
+**1. Logistic Regression**
+
+Logistic Regression was implemented as a baseline classification model.
+
+It was used to establish an initial benchmark and evaluate how well a linear classification approach could distinguish between fraudulent and genuine transactions.
+
+**2. Random Forest Classifier**
+
+A Random Forest Classifier was implemented to improve fraud detection performance.
+
+Random Forest uses multiple decision trees and combines their predictions to produce a classification result.
+
+Feature importance was also examined to understand which input variables contributed to the model's predictions.
+
+**Data Splitting and Threshold Selection**
+
+The dataset was divided into three subsets:
+
+- Training set: 829,872 transactions
+- Validation set: 207,468 transactions
+- Test set: 259,335 transactions
+
+The classification threshold for the Random Forest model was selected using the validation set.
+
+A threshold of **0.71** was selected and subsequently applied to the held-out test set for final evaluation.
+
+This approach kept the test set separate from threshold selection.
 
 ### Phase 4: Model Evaluation
 
-Final model comparison:
+The models were evaluated using multiple classification metrics.
+
+The evaluation included:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Confusion Matrix
+
+Since the dataset is highly imbalanced, accuracy alone was not considered sufficient for evaluating model performance.
+
+Precision and recall were particularly important for understanding false fraud alerts and missed fraudulent transactions.
+
+#### Model Performance Comparison
 
 | Metric | Logistic Regression | Random Forest |
 |---|---:|---:|
@@ -74,91 +193,200 @@ Final model comparison:
 | Recall | 56.03% | 61.69% |
 | F1-score | 34.93% | 68.00% |
 
-The Random Forest model demonstrated better overall performance across the reported metrics.
+The Random Forest model achieved better performance across the reported evaluation metrics.
 
-Final Random Forest test-set confusion matrix:
+#### Random Forest Confusion Matrix
 
-| | Predicted Legitimate | Predicted Fraud |
+The final Random Forest model was evaluated on the held-out test set using a classification threshold of 0.71.
+
+| Actual / Predicted | Genuine | Fraud |
 |---|---:|---:|
-| Actual Legitimate | 257,534 | 300 |
-| Actual Fraud | 575 | 926 |
+| Genuine | 257,534 | 300 |
+| Fraud | 575 | 926 |
 
-At the selected threshold of 0.71:
+Key observations:
 
-- Transactions evaluated: 259,335
-- Transactions flagged: 1,226
-- Fraudulent transactions detected: 926
-- False positives: 300
+- Correctly identified 926 fraudulent transactions.
+- Missed 575 fraudulent transactions.
+- Incorrectly flagged 300 genuine transactions.
+- Correctly classified 257,534 genuine transactions.
 
-### Phase 5: SQL Analysis
+A total of 1,226 transactions were flagged as potentially fraudulent, representing approximately 0.47% of the test transactions.
 
-MySQL Workbench was used to perform SQL-based transaction analysis.
+The results demonstrate the trade-off between detecting fraudulent transactions and minimizing false-positive alerts.
 
-The SQL analysis focused on:
+### Phase 5: SQL-Based Transaction Analysis
 
-- Overall transaction statistics.
-- Fraudulent transaction counts.
-- Fraud rates across transaction categories.
-- Fraud distribution by geographical location.
-- Time-based transaction patterns.
-- Category-wise and other business-oriented comparisons.
+MySQL was used to perform structured analysis of the transaction dataset.
 
-SQL results were cross-checked against the Python analysis and dashboard findings.
+The dataset was imported into a MySQL database named `fraud_analytics`, with the transaction records stored in the `transactions` table.
 
-### Phase 6: Power BI Dashboard
+SQL queries were developed to extract insights and validate important findings from the Python analysis.
 
-An interactive Power BI report was developed with three pages:
+The analysis included:
 
-**1. Fraud Overview**
-- Total transactions.
-- Total fraudulent transactions.
-- Total transaction amount.
+- Total number of transactions.
+- Number of genuine and fraudulent transactions.
+- Overall fraud percentage.
+- Fraud distribution across transaction categories.
+- Category-wise fraud rates.
+- Transaction patterns across time.
+- Analysis of transaction amounts and other relevant attributes.
+
+Aggregate SQL results were cross-checked against the corresponding Python and Power BI results wherever applicable.
+
+SQL scripts are maintained in the `sql/` directory.
+
+### Phase 6: Power BI Dashboard Development
+
+An interactive Power BI dashboard was developed to present transaction analytics and fraud-related insights.
+
+The dashboard contains three main pages.
+
+#### Page 1: Fraud Overview
+
+This page provides a high-level overview of the transaction dataset.
+
+It includes:
+
+- Total transaction count.
+- Fraudulent transaction count.
 - Overall fraud rate.
-- Fraud transactions by hour.
+- Genuine versus fraudulent transaction distribution.
+- Transaction category analysis.
+- Transaction amount analysis.
+
+The page provides an overview of the dataset and allows users to explore transaction patterns using interactive filters.
+
+#### Page 2: Risk Analysis
+
+This page focuses on fraud-related patterns and model performance.
+
+It includes:
+
+- Machine learning model comparison.
+- ROC-AUC comparison.
+- Fraud analysis by gender.
+- Fraud analysis across age groups.
 - Fraud rate by transaction category.
-- Fraud transactions by day of week.
-- Top 10 states by fraudulent transactions.
+- Fraud analysis across transaction amount ranges.
 
-**2. Risk Analysis**
-- Model ROC-AUC.
-- Classification threshold.
-- Model precision, recall, and F1-score.
-- Model performance comparison.
-- Fraud analysis by gender and age group.
-- Fraud rate by category.
-- Fraud rate across transaction amount ranges.
+This page helps examine different dimensions of transaction risk and compare the performance of the implemented models.
 
-**3. Time Analysis**
-- Fraud rate by hour of day.
-- Fraud transaction volume by hour.
-- Fraud rate by day of week.
-- Fraud transaction volume by day of week.
-- Category slicer for interactive filtering.
+#### Page 3: Time Analysis
 
-## 5. Key Findings
+This page focuses on temporal patterns in fraudulent transactions.
 
-- The dataset contains 1,296,675 transactions, including 7,506 fraudulent transactions.
-- The overall fraud rate is approximately 0.579%.
-- Random Forest achieved a ROC-AUC of approximately 0.9719.
-- Random Forest achieved better precision, recall, and F1-score than Logistic Regression in the reported comparison.
-- Fraud rates vary across transaction categories and time periods.
-- The highest observed hourly fraud rates were at hour 22 (2.88%) and hour 23 (2.84%).
-- Friday had a fraud rate of approximately 0.71%.
-- Saturday recorded the highest fraudulent transaction count in the weekday analysis.
+It includes:
 
-## 6. Conclusion
+- Fraud Rate by Hour.
+- Fraud Rate by Day of Week.
+- Fraud Transaction Volume by Hour.
+- Fraud Transaction Volume by Day of Week.
 
-This project demonstrates an end-to-end approach to credit card fraud detection and transaction analytics.
+A category slicer is provided to filter the time-based analysis.
 
-By combining exploratory data analysis, machine learning, SQL querying, and interactive visualization, the project provides both predictive insights and business-oriented transaction analysis.
+Interactive filtering and cross-visual interactions were tested across the dashboard pages.
 
-The Random Forest model performed better than Logistic Regression on the reported evaluation metrics, while the Power BI dashboard provides an interactive way to explore fraud patterns across different dimensions.
+---
 
-## 7. Future Scope
+## 4. Key Findings
 
-- Experiment with advanced fraud detection algorithms.
-- Explore class-imbalance handling techniques.
-- Investigate model explainability using SHAP or similar techniques.
-- Develop a real-time transaction fraud monitoring system.
-- Integrate model predictions into an application or API.
-- Improve dashboard monitoring with regularly refreshed transaction data.
+The analysis produced the following observations:
+
+1. The dataset contains 1,296,675 transactions, of which 7,506 are fraudulent.
+2. Fraudulent transactions represent approximately 0.579% of the complete dataset.
+3. The dataset is highly imbalanced, making precision, recall, F1-score, and ROC-AUC important evaluation metrics.
+4. Random Forest achieved a ROC-AUC of approximately 0.9719, compared with 0.9305 for Logistic Regression.
+5. The hourly fraud rates observed at hours 22 and 23 were approximately 2.88% and 2.84%, respectively.
+6. Friday recorded an observed fraud rate of approximately 0.71%.
+7. Saturday had the highest fraudulent transaction count in the weekday analysis.
+
+These findings describe patterns observed in the dataset and should not be interpreted as evidence of causal relationships.
+
+---
+
+## 5. Project Repository Structure
+
+The project is organized into the following directories:
+
+```text
+credit-card-transaction-analytics/
+│
+├── dashboard/
+│   └── Credit_Card_Fraud_Dashboard.pbix
+│
+├── data/
+│   └── README.md
+│
+├── docs/
+│   ├── project_journal.md
+│   └── troubleshooting.md
+│
+├── models/
+│   ├── model_metadata.pkl
+│   └── rf_pipeline_final.pkl
+│
+├── notebooks/
+│   └── credit_card_fraud_analysis.ipynb
+│
+├── sql/
+│   ├── fraud_analysis.sql
+│   └── queries.sql
+│
+├── src/
+│   └── main.py
+│
+├── .gitignore
+├── .gitattributes
+├── requirements.txt
+└── README.md
+```
+
+The raw transaction dataset is excluded from GitHub because of its large file size.
+
+The Power BI dashboard is managed using Git LFS.
+
+---
+
+## 6. Challenges and Technical Decisions
+
+Some of the important technical considerations during development included:
+
+- Handling a highly imbalanced classification dataset.
+- Selecting an appropriate classification threshold using validation data.
+- Evaluating models using metrics beyond accuracy.
+- Calculating geographical distance using customer and merchant coordinates.
+- Organizing the project into separate folders for data, notebooks, models, SQL, and dashboard files.
+- Managing large files through Git LFS.
+- Excluding raw datasets and temporary files from GitHub.
+- Building interactive Power BI visuals and validating their filter interactions.
+
+Additional technical details are documented in `docs/troubleshooting.md`.
+
+---
+
+## 7. Future Improvements
+
+Potential improvements to the project include:
+
+- Experimenting with additional classification algorithms such as XGBoost and LightGBM.
+- Exploring techniques for handling class imbalance.
+- Performing more systematic hyperparameter tuning.
+- Improving recall while maintaining an acceptable precision level.
+- Adding explainability techniques such as SHAP.
+- Developing a real-time fraud prediction interface.
+- Deploying the trained model through a REST API.
+- Building a monitoring system to track model performance and data drift.
+
+---
+
+## 8. Conclusion
+
+This project combines exploratory data analysis, machine learning, SQL, and business intelligence to study credit card transaction fraud.
+
+It demonstrates an end-to-end analytical workflow, starting from raw transaction data and preprocessing, followed by exploratory analysis, model development, evaluation, SQL-based investigation, and interactive dashboard development.
+
+The final Random Forest model achieved a ROC-AUC of approximately 0.9719, with 75.53% precision and 61.69% recall on the held-out test set at the selected threshold.
+
+The project provides a foundation for further development toward explainable and deployable fraud detection systems.
