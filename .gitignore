@@ -1,22 +1,23 @@
-# Python cache
-__pycache__/
-*.pyc
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-
-# Virtual Environment
+# Python virtual environments
 venv/
-.env/
+.venv/
 
-# VS Code settings
-.vscode/
-
-# macOS
-.DS_Store
-
-# Dataset (optional)
+# Dataset
 data/*.csv
 
-# Tableau temporary files
-*.twb~
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Installation logs
+install_log.txt
+InstallationLog.txt
+
+# Temporary files
+*.log
+
+notebooks/analysis.ipynb
